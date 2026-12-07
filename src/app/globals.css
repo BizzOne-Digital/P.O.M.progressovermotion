@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #111111;
+  --color-deep: #080808;
+  --color-ivory: #F5F1E8;
+  --color-warm: #D8D4CC;
+  --color-muted: #77736E;
+  --color-line-dark: #292929;
+  --color-line: #DDD8CF;
+  --color-gold: #C5A059;
+  --color-burgundy: #790F1B;
+  --font-display: var(--font-michroma), ui-sans-serif, sans-serif;
+  --font-grotesk: var(--font-space-grotesk), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --radius: 0;
+}
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { background: var(--color-ivory); color: var(--color-ink); font-family: var(--font-sans); }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+
+@layer components {
+  .eyebrow { @apply font-sans text-[11px] font-semibold uppercase tracking-[0.35em]; }
+  .h-section { @apply font-display uppercase leading-[1.05] text-[clamp(1.6rem,3vw,2.5rem)]; }
+  .btn, .btn-light, .btn-dark, .btn-outline, .btn-outline-light { @apply inline-flex items-center justify-center gap-3 px-8 h-12 text-[12px] font-bold uppercase tracking-[0.18em] transition-colors duration-300 border; }
+  .btn-light { @apply bg-ivory text-ink border-ivory hover:bg-transparent hover:text-ivory; }
+  .btn-dark { @apply bg-ink text-ivory border-ink hover:bg-transparent hover:text-ink; }
+  .btn-outline { @apply bg-transparent text-ink border-ink hover:bg-ink hover:text-ivory; }
+  .btn-outline-light { @apply bg-transparent text-ivory border-ivory/70 hover:bg-ivory hover:text-ink; }
+  :is(.btn,.btn-light,.btn-dark,.btn-outline,.btn-outline-light) svg { @apply transition-transform duration-300; }
+  :is(.btn,.btn-light,.btn-dark,.btn-outline,.btn-outline-light):hover svg { transform: translateX(4px); }
+  .link-underline { background: linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s ease; }
+  .link-underline:hover, .group:hover .link-underline { background-size: 100% 1px; }
+  .container-x { @apply mx-auto w-full max-w-[1440px] px-5 md:px-10; }
+  .field { @apply h-12 w-full border border-line bg-white px-4 text-sm outline-none focus:border-ink; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
