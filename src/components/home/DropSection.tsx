@@ -17,7 +17,7 @@ export function DropSection({ drop }: { drop: Drop }) {
           <p className="eyebrow tracking-[0.45em]">{drop.eyebrow}</p>
           {drop.status === "upcoming" && <p className="mt-5 inline-block bg-burgundy px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.25em] text-white">Coming Soon</p>}
           <h2 id="drop-title" className="mt-4 font-display text-[clamp(1.9rem,3.4vw,3rem)] uppercase leading-tight">{drop.title}</h2>
-          <p className="mt-4 max-w-sm text-[16px] leading-relaxed text-ink/80">{drop.description}</p>
+          <p className="mt-5 max-w-md text-[18px] md:text-[20px] leading-relaxed text-ink/85">{drop.description}</p>
           {drop.status === "upcoming" && drop.releaseDate && !Number.isNaN(Date.parse(drop.releaseDate)) && <p className="mt-3 text-[12px] font-bold uppercase tracking-[0.2em]">Releases {new Date(drop.releaseDate).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</p>}
           <div className="mt-7 flex flex-wrap gap-3">
             {drop.status === "active" ? (

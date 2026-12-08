@@ -20,12 +20,12 @@ export function AnnouncementBar({ items }: { items: Announcement[] }) {
   const a = items[i];
   return (
     <div className="bg-ivory text-ink" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-      <div className="container-x flex h-9 items-center justify-center gap-6">
+      <div className="container-x flex h-11 items-center justify-center gap-6">
         <button aria-label="Previous announcement" onClick={() => go(-1)} className="p-1"><ChevronLeft size={14} /></button>
         <div className="relative h-full w-full max-w-xl overflow-hidden" aria-live="polite">
           <AnimatePresence initial={false} custom={dir} mode="popLayout">
             <motion.p key={i} custom={dir} initial={{ x: dir * 40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -dir * 40, opacity: 0 }} transition={{ duration: 0.45, ease: "easeOut" }}
-              className="absolute inset-0 flex items-center justify-center gap-3 truncate text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em]">
+              className="absolute inset-0 flex items-center justify-center gap-3 truncate text-[12px] sm:text-[14px] font-semibold uppercase tracking-[0.14em]">
               <span className="truncate">{a.text}</span>
               {a.cta && a.href && (<><span aria-hidden className="hidden sm:inline">|</span><Link href={a.href} className="hidden sm:inline underline underline-offset-4">{a.cta}</Link></>)}
             </motion.p>

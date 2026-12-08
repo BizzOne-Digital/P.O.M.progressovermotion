@@ -6,7 +6,7 @@ export const CONTENT_DEFAULTS: { [K in ContentKey]: ContentData<K> } = {
   homepage: {
     announcementEnabled: true,
     announcements: [
-      { text: "The First Release — first drop coming soon", cta: "Get early access", href: "/#newsletter" },
+      { text: "First Drop — Coming Soon", cta: "Get Early Access", href: "/#newsletter" },
       { text: "Exclusive drops", cta: "Sign up for early access", href: "/#newsletter" },
       { text: "Progress over motion — move with purpose", cta: "Our Story", href: "/about" },
     ],
