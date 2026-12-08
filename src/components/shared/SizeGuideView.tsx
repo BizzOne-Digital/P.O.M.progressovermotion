@@ -19,14 +19,14 @@ export function SizeGuideView({ guides }: { guides: ContentData<"size-guides"> }
       <div role="tabpanel" className="mt-6">
         {g && g.rows.length && g.columns.length ? (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[420px] border-collapse bg-white text-sm">
+            <table className="w-full min-w-[420px] border-collapse bg-white text-[15px]">
               <caption className="sr-only">{g.category} measurements in {unit === "in" ? "inches" : "centimeters"}</caption>
               <thead><tr className="border-b border-line text-[11px] uppercase tracking-wider"><th scope="col" className="p-3 text-left">Size</th>{g.columns.map((c) => <th key={c} scope="col" className="p-3 text-left">{c}</th>)}</tr></thead>
               <tbody>{g.rows.map((r) => <tr key={r.size} className="border-b border-line"><th scope="row" className="p-3 text-left font-bold">{r.size}</th>{r.values.map((v, i) => <td key={i} className="p-3 tabular-nums">{fmt(v)}</td>)}</tr>)}</tbody>
             </table>
           </div>
-        ) : <p className="bg-white p-6 text-sm text-ink/80">Measurements for {g?.category ?? "this category"} are being finalized. Contact us for sizing help.</p>}
-        {g?.notes && <p className="mt-4 text-sm text-ink/80">{g.notes}</p>}
+        ) : <p className="bg-white p-6 text-[15px] text-ink/80">Measurements for {g?.category ?? "this category"} are being finalized. Contact us for sizing help.</p>}
+        {g?.notes && <p className="mt-4 text-[15px] text-ink/80">{g.notes}</p>}
       </div>
     </div>
   );

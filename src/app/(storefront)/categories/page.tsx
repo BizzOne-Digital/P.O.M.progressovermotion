@@ -26,7 +26,7 @@ export default async function CategoriesPage() {
                 <Link href={c.slug === "new-drops" ? "/new-drops" : `/shop?category=${c.slug}`} className="group relative block aspect-[4/5] overflow-hidden bg-ink text-white">
                   {cover && <Image src={cover} alt="" fill sizes="20vw" className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-105" />}
                   <span className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                  <span className="absolute bottom-5 left-5"><span className="block font-display text-sm uppercase">{c.name}</span><span className="text-[11px] text-white/70">{items.length} products</span></span>
+                  <span className="absolute bottom-5 left-5"><span className="block font-display text-[15px] uppercase">{c.name}</span><span className="text-[11px] uppercase tracking-[0.15em] text-white/80">{items.length ? `${items.length} products` : "Coming Soon"}</span></span>
                   <ArrowRight size={16} className="absolute bottom-5 right-5 transition-transform group-hover:translate-x-1" />
                 </Link>
               </li>

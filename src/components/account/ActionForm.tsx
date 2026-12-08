@@ -17,8 +17,8 @@ export function ActionForm({ action, fields, submit, hidden, cols = 1 }: { actio
           </div>
         ))}
       </div>
-      {state?.error && <p role="alert" className="text-sm text-burgundy">{state.error}</p>}
-      {state?.ok && <p role="status" className="text-sm text-ink">{state.ok}</p>}
+      {state?.error && <p role="alert" className="text-[15px] text-burgundy">{state.error}</p>}
+      {state?.ok && <p role="status" className="text-[15px] text-ink">{state.ok}</p>}
       <button disabled={pending} className="btn-dark w-full disabled:opacity-60">{pending ? "Please wait..." : submit}</button>
     </form>
   );

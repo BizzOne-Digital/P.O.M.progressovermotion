@@ -16,7 +16,7 @@ export default function AboutPage() {
       <section className="container-x grid gap-12 py-20 lg:grid-cols-2 lg:items-center">
         <Reveal>
           <p className="eyebrow">Our Story</p>
-          <div className="mt-6 space-y-5 text-[15px] leading-relaxed text-ink/85">
+          <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-ink/85">
             <p>P.O.M. — Progress Over Motion is a premium streetwear and lifestyle brand built on the belief that movement means nothing without purpose.</p>
             <p>We represent ambition, discipline, individuality, and continuous growth.</p>
             <p>Our mission is to inspire people to become better versions of themselves while expressing their identity through fashion. Combining luxury aesthetics, modern streetwear, and timeless designs, we focus on quality, comfort, and attention to detail.</p>
@@ -28,7 +28,7 @@ export default function AboutPage() {
         <div className="container-x">
           <h2 className="font-display text-[clamp(1.6rem,3vw,2.5rem)] uppercase">Move With Purpose</h2>
           <ul className="mt-12 grid gap-px bg-line-dark sm:grid-cols-2 lg:grid-cols-4">
-            {VALUES.map(([t, d], i) => <li key={t} className="bg-deep p-8"><Reveal delay={i * 0.08}><p className="text-[11px] text-ivory/50">0{i + 1}</p><p className="mt-4 font-display text-base uppercase">{t}</p><p className="mt-3 text-sm text-ivory/70">{d}</p></Reveal></li>)}
+            {VALUES.map(([t, d], i) => <li key={t} className="bg-deep p-8"><Reveal delay={i * 0.08}><p className="text-[11px] text-ivory/50">0{i + 1}</p><p className="mt-4 font-display text-base uppercase">{t}</p><p className="mt-3 text-[15px] text-ivory/70">{d}</p></Reveal></li>)}
           </ul>
         </div>
       </section>

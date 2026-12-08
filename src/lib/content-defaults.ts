@@ -6,17 +6,17 @@ export const CONTENT_DEFAULTS: { [K in ContentKey]: ContentData<K> } = {
   homepage: {
     announcementEnabled: true,
     announcements: [
-      { text: "Limited-edition drop — now live", cta: "Shop the First Release", href: "/new-drops" },
+      { text: "The First Release — first drop coming soon", cta: "Get early access", href: "/#newsletter" },
       { text: "Exclusive drops", cta: "Sign up for early access", href: "/#newsletter" },
       { text: "Progress over motion — move with purpose", cta: "Our Story", href: "/about" },
     ],
     hero: [
-      { eyebrow: "P . O . M .", title: ["Progress", "Over Motion —"], subtitle: "More than clothing. It's a mindset.", description: "Premium streetwear and lifestyle apparel built on ambition, discipline, and continuous growth.", cta: "Shop Now", href: "/shop", image: IMAGES.heroMain, mobileImage: IMAGES.heroMainMobile, alt: "Models in oversized black and ivory streetwear against concrete" },
-      { eyebrow: "Limited-edition drop", title: ["The First", "Release —"], subtitle: "Black & burgundy tracksuits.", description: "Signature P.O.M. tracksuits and matching oversized T-shirts. Limited quantities.", cta: "Shop the Drop", href: "/new-drops", image: IMAGES.heroDrop, mobileImage: IMAGES.heroDropMobile, alt: "Tracksuit campaign" },
-      { eyebrow: "P . O . M .", title: ["Move With", "Purpose —"], subtitle: "Built for those who refuse to settle.", description: "Luxury aesthetics, modern streetwear and timeless design. Quality, comfort and detail.", cta: "Explore Collections", href: "/categories", image: IMAGES.heroPurpose, mobileImage: IMAGES.heroPurposeMobile, alt: "Luxury streetwear campaign" },
+      { eyebrow: "First Drop — Coming Soon", title: ["The First", "Release —"], subtitle: "Black & burgundy tracksuits.", description: "Signature P.O.M. tracksuits and matching oversized T-shirts. Limited quantities. Sign up to be first in line.", cta: "Get Early Access", href: "/#newsletter", image: IMAGES.heroDrop, mobileImage: IMAGES.heroDropMobile, alt: "Black and burgundy P.O.M. tracksuit campaign" },
+      { eyebrow: "", title: ["Progress", "Over Motion —"], subtitle: "More than clothing. It's a mindset.", description: "Premium streetwear and lifestyle apparel built on ambition, discipline, and continuous growth.", cta: "Explore Collections", href: "/categories", image: IMAGES.heroMain, mobileImage: IMAGES.heroMainMobile, alt: "Models in oversized black and ivory P.O.M. streetwear against concrete" },
+      { eyebrow: "", title: ["Move With", "Purpose —"], subtitle: "Built for those who refuse to settle.", description: "Luxury aesthetics, modern streetwear and timeless design. Quality, comfort and detail.", cta: "Our Story", href: "/about", image: IMAGES.heroPurpose, mobileImage: IMAGES.heroPurposeMobile, alt: "P.O.M. luxury streetwear campaign" },
     ],
     collectionsEnabled: true,
-    drop: { status: "active", eyebrow: "Limited-Edition Drop", title: "The First Release", description: "Black and red tracksuits and matching oversized T-shirts with signature P.O.M. branding.", fabricImage: IMAGES.fabric, productImage: IMAGES.dropFlat, shopHref: "/new-drops", upcomingHref: "/#newsletter", releaseDate: "" },
+    drop: { status: "upcoming", eyebrow: "Limited-Edition Drop", title: "The First Release", description: "Black and red tracksuits and matching oversized T-shirts with signature P.O.M. branding. The first drop is coming soon — join the list for early access.", fabricImage: IMAGES.fabric, productImage: IMAGES.dropFlat, shopHref: "/new-drops", upcomingHref: "/#newsletter", releaseDate: "" },
     newArrivals: { enabled: true, limit: 8 },
     about: { enabled: true, text: "P.O.M. — Progress Over Motion is a premium streetwear and lifestyle brand built on the belief that movement means nothing without purpose. We represent ambition, discipline, individuality, and continuous growth.", image: IMAGES.concrete },
     newsletter: { enabled: true, heading: "Get Exclusive Drops & Early Access" },
@@ -26,6 +26,7 @@ export const CONTENT_DEFAULTS: { [K in ContentKey]: ContentData<K> } = {
     social: { instagram: "", tiktok: "" },
     seoDescription: "Premium streetwear and lifestyle apparel built on ambition, discipline, and continuous growth. More than clothing. It's a mindset.",
     currency: "USD", lowStockThreshold: 3, payments: { stripe: true, paypal: true },
+    music: { url: "", title: "" },
   },
   collections: SEED_COLLECTIONS,
   faq: [

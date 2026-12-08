@@ -59,8 +59,8 @@ export function Header({ logoUrl }: { logoUrl?: string }) {
             <div className="container-x py-10">
               {menu === "shop" ? (
                 <ul className="grid grid-cols-3 gap-x-16 gap-y-4 max-w-3xl">
-                  {SHOP_LINKS.map((l) => <li key={l.label}><Link href={l.href} onClick={() => setMenu(null)} className="link-underline text-[13px] uppercase tracking-[0.12em] text-white/80 hover:text-white">{l.label}</Link></li>)}
-                  <li><Link href="/shop" onClick={() => setMenu(null)} className="link-underline text-[13px] font-bold uppercase tracking-[0.12em]">Shop All</Link></li>
+                  {SHOP_LINKS.map((l) => <li key={l.label}><Link href={l.href} onClick={() => setMenu(null)} className="link-underline text-[15px] uppercase tracking-[0.12em] text-white/80 hover:text-white">{l.label}</Link></li>)}
+                  <li><Link href="/shop" onClick={() => setMenu(null)} className="link-underline text-[15px] font-bold uppercase tracking-[0.12em]">Shop All</Link></li>
                 </ul>
               ) : (
                 <ul className="grid grid-cols-3 gap-4">
@@ -69,7 +69,7 @@ export function Header({ logoUrl }: { logoUrl?: string }) {
                       <Link href={c.href} onClick={() => setMenu(null)} className="group relative block aspect-[16/9] overflow-hidden">
                         <Image src={c.image} alt="" fill sizes="33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                         <span className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent" />
-                        <span className="absolute bottom-5 left-5 font-display text-sm uppercase">{c.label}</span>
+                        <span className="absolute bottom-5 left-5 font-display text-[15px] uppercase">{c.label}</span>
                       </Link>
                     </li>
                   ))}

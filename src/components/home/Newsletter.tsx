@@ -24,7 +24,7 @@ export function Newsletter({ heading = "Get Exclusive Drops & Early Access" }: {
   return (
     <section id="newsletter" className="bg-ivory py-10 md:py-12">
       <div className="container-x flex flex-col items-center justify-center gap-6 lg:flex-row lg:gap-14">
-        <h2 className="text-center font-grotesk text-[15px] md:text-[17px] font-bold uppercase tracking-[0.2em]">{heading}</h2>
+        <h2 className="text-center font-grotesk text-[17px] md:text-[17px] font-bold uppercase tracking-[0.2em]">{heading}</h2>
         <form onSubmit={submit} className="w-full max-w-[520px]">
           <div className="flex">
             <label htmlFor="nl-email" className="sr-only">Email address</label>

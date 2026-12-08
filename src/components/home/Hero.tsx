@@ -32,13 +32,13 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent md:hidden" />
       <div className="container-x relative flex h-full flex-col justify-end pb-24 md:justify-center md:pb-0">
         <div key={i} className="max-w-[640px]">
-          <motion.p {...item(0.05)} className="eyebrow mb-6 tracking-[0.5em]">{s.eyebrow}</motion.p>
+          {s.eyebrow && <motion.p {...item(0.05)} className="eyebrow mb-6 tracking-[0.4em]">{s.eyebrow}</motion.p>}
           <h1 className="font-display uppercase leading-[0.98] text-[clamp(2rem,6.2vw,5.25rem)]">
             <motion.span {...item(0.15)} className="block">{s.title[0]}</motion.span>
             <motion.span {...item(0.25)} className="block">{s.title[1]}</motion.span>
           </h1>
-          <motion.p {...item(0.4)} className="mt-7 text-[12px] md:text-[15px] font-semibold uppercase tracking-[0.32em]">{s.subtitle}</motion.p>
-          <motion.p {...item(0.5)} className="mt-5 max-w-[420px] text-[14px] md:text-[15px] leading-relaxed text-white/85">{s.description}</motion.p>
+          <motion.p {...item(0.4)} className="mt-7 text-[12px] md:text-[17px] font-semibold uppercase tracking-[0.32em]">{s.subtitle}</motion.p>
+          <motion.p {...item(0.5)} className="mt-5 max-w-[420px] text-[16px] md:text-[17px] leading-relaxed text-white/85">{s.description}</motion.p>
           <motion.div {...item(0.6)} className="mt-8">
             <Link href={s.href} className="btn-light min-w-[200px]">{s.cta} <ArrowRight size={16} /></Link>
           </motion.div>

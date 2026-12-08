@@ -67,7 +67,7 @@ export function ProductPurchase({ product, compact, onAdded }: { product: Produc
           <span className="eyebrow tracking-[0.2em]">Qty</span>
           <div className="flex items-center border border-line bg-white">
             <button type="button" aria-label="Decrease quantity" className="p-3" onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus size={14} /></button>
-            <span className="w-8 text-center text-sm tabular-nums">{qty}</span>
+            <span className="w-8 text-center text-[15px] tabular-nums">{qty}</span>
             <button type="button" aria-label="Increase quantity" className="p-3" onClick={() => setQty((q) => Math.min(10, Math.max(1, stock || 10), q + 1))}><Plus size={14} /></button>
           </div>
         </div>

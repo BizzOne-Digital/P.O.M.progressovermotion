@@ -24,13 +24,13 @@ export default async function OrderSuccess({ searchParams }: { searchParams: Pro
       {paid && <ClearCart />}
       <p className="eyebrow">{paid ? "Thank you" : "Payment processing"}</p>
       <h1 className="mt-3 font-display text-2xl md:text-3xl uppercase">{paid ? "Order Confirmed" : "Confirming your payment"}</h1>
-      <p className="mt-4 text-[15px] text-ink/80">
+      <p className="mt-4 text-[17px] text-ink/80">
         {paid ? <>Order <b>{order.orderNumber}</b> is confirmed. A confirmation has been sent to {order.email}.</> : <>We&apos;re waiting for confirmation from the payment provider for order <b>{order.orderNumber}</b>. Refresh this page in a moment.</>}
       </p>
       <ul className="mt-8 divide-y divide-line border-y border-line">
-        {order.items.map((i) => <li key={i.sku} className="flex justify-between py-3 text-sm"><span>{i.qty} × {i.name} <span className="text-muted">({i.color} / {i.size})</span></span><span className="tabular-nums">{formatPrice(i.lineTotal)}</span></li>)}
+        {order.items.map((i) => <li key={i.sku} className="flex justify-between py-3 text-[15px]"><span>{i.qty} × {i.name} <span className="text-muted">({i.color} / {i.size})</span></span><span className="tabular-nums">{formatPrice(i.lineTotal)}</span></li>)}
       </ul>
-      <dl className="mt-4 space-y-1 text-sm">
+      <dl className="mt-4 space-y-1 text-[15px]">
         <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatPrice(order.subtotal)}</dd></div>
         {order.discount > 0 && <div className="flex justify-between"><dt>Discount</dt><dd>−{formatPrice(order.discount)}</dd></div>}
         <div className="flex justify-between"><dt>Shipping</dt><dd>{formatPrice(order.shipping)}</dd></div>

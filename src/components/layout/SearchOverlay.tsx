@@ -46,13 +46,13 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                 <li key={h.slug}>
                   <Link href={`/product/${h.slug}`} onClick={onClose} className="group block">
                     <div className="relative aspect-[4/5] overflow-hidden bg-warm"><Image src={h.image} alt={h.name} fill sizes="25vw" className="object-cover transition-transform duration-500 group-hover:scale-105" /></div>
-                    <p className="mt-3 font-grotesk text-sm font-semibold uppercase">{h.name}</p>
-                    <p className="text-sm font-bold">{formatPrice(h.price)}</p>
+                    <p className="mt-3 font-grotesk text-[15px] font-semibold uppercase">{h.name}</p>
+                    <p className="text-[15px] font-bold">{formatPrice(h.price)}</p>
                   </Link>
                 </li>
               ))}
             </ul>
-            {q.length >= 2 && hits.length === 0 && <p className="mt-8 text-sm text-white/60">No products match &ldquo;{q}&rdquo;.</p>}
+            {q.length >= 2 && hits.length === 0 && <p className="mt-8 text-[15px] text-white/60">No products match &ldquo;{q}&rdquo;.</p>}
           </motion.div>
         </motion.div>
       )}

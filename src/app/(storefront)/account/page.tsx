@@ -30,15 +30,15 @@ export default async function AccountPage() {
       <div className="mt-12 grid gap-14 lg:grid-cols-[1.3fr_1fr]">
         <section aria-labelledby="orders-h">
           <h2 id="orders-h" className="eyebrow mb-5">Order History</h2>
-          {orders.length === 0 ? <p className="text-sm text-muted">No orders yet. <Link href="/shop" className="underline">Start shopping</Link>.</p> : (
+          {orders.length === 0 ? <p className="text-[15px] text-muted">No orders yet. <Link href="/shop" className="underline">Start shopping</Link>.</p> : (
             <ul className="space-y-3">{orders.map((o) => (
               <li key={o._id}><details className="group bg-white p-5">
-                <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 text-sm">
+                <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 text-[15px]">
                   <span className="font-bold">{o.orderNumber}</span><span className="text-muted">{new Date(o.createdAt).toLocaleDateString()}</span>
                   <span className="text-[11px] font-bold uppercase tracking-wider">{o.paymentStatus === "paid" ? o.fulfillmentStatus : o.paymentStatus}</span><span className="font-bold">{formatPrice(o.total)}</span>
                 </summary>
-                <ul className="mt-4 space-y-1 border-t border-line pt-4 text-sm">{o.items.map((i, n) => <li key={n}>{i.qty} × {i.name} ({i.color} / {i.size})</li>)}</ul>
-                {o.trackingNumber && <p className="mt-3 text-sm">{o.carrier}: {o.trackingNumber}</p>}
+                <ul className="mt-4 space-y-1 border-t border-line pt-4 text-[15px]">{o.items.map((i, n) => <li key={n}>{i.qty} × {i.name} ({i.color} / {i.size})</li>)}</ul>
+                {o.trackingNumber && <p className="mt-3 text-[15px]">{o.carrier}: {o.trackingNumber}</p>}
               </details></li>))}</ul>
           )}
         </section>
@@ -54,7 +54,7 @@ export default async function AccountPage() {
           <section><h2 className="eyebrow mb-5">Change Password</h2>
             <ActionForm action={changePasswordAction} submit="Update Password" fields={[{ name: "currentPassword", label: "Current password", type: "password", autoComplete: "current-password" }, { name: "newPassword", label: "New password", type: "password", autoComplete: "new-password" }]} />
           </section>
-          <p className="text-sm text-muted">Signed in as {c.email}</p>
+          <p className="text-[15px] text-muted">Signed in as {c.email}</p>
         </div>
       </div>
     </div>

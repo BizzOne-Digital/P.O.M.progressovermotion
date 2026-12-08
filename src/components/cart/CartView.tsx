@@ -20,14 +20,14 @@ export function CartView() {
                 <div className="relative h-36 w-28 shrink-0 bg-warm"><Image src={i.image} alt={i.name} fill sizes="112px" className="object-cover" /></div>
                 <div className="flex flex-1 flex-col sm:flex-row sm:justify-between">
                   <div>
-                    <Link href={`/product/${i.slug}`} className="font-grotesk text-sm font-semibold uppercase">{i.name}</Link>
-                    <p className="mt-1 text-xs text-muted">{i.color} / {i.size} · {formatPrice(i.price)}</p>
+                    <Link href={`/product/${i.slug}`} className="font-grotesk text-[15px] font-semibold uppercase">{i.name}</Link>
+                    <p className="mt-1 text-[13px] text-muted">{i.color} / {i.size} · {formatPrice(i.price)}</p>
                     <button onClick={() => remove(i.sku)} className="mt-3 text-[11px] uppercase tracking-wider underline">Remove</button>
                   </div>
                   <div className="mt-4 flex items-center gap-6 sm:mt-0 sm:flex-col sm:items-end sm:justify-between">
                     <div className="flex items-center border border-line bg-white">
                       <button aria-label="Decrease quantity" className="p-2.5" onClick={() => setQty(i.sku, i.qty - 1)}><Minus size={12} /></button>
-                      <span className="w-7 text-center text-sm tabular-nums">{i.qty}</span>
+                      <span className="w-7 text-center text-[15px] tabular-nums">{i.qty}</span>
                       <button aria-label="Increase quantity" className="p-2.5" disabled={i.qty >= i.maxQty} onClick={() => setQty(i.sku, i.qty + 1)}><Plus size={12} /></button>
                     </div>
                     <p className="font-bold tabular-nums">{formatPrice(i.price * i.qty)}</p>
@@ -38,7 +38,7 @@ export function CartView() {
           </ul>
           <aside className="h-fit bg-white p-6">
             <p className="eyebrow">Order Summary</p>
-            <dl className="mt-6 space-y-3 text-sm">
+            <dl className="mt-6 space-y-3 text-[15px]">
               <div className="flex justify-between"><dt>Subtotal</dt><dd className="tabular-nums">{formatPrice(subtotal)}</dd></div>
               <div className="flex justify-between text-muted"><dt>Shipping</dt><dd>Calculated at checkout</dd></div>
               <div className="flex justify-between text-muted"><dt>Promo code</dt><dd>Applied at checkout</dd></div>

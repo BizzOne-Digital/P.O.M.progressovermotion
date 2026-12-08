@@ -43,7 +43,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <p className="eyebrow text-muted">{p.collections.map((c) => `${c} collection`).join(" · ")}</p>
             <h1 className="mt-3 font-grotesk text-2xl md:text-3xl font-bold uppercase">{p.name}</h1>
             <p className="mt-3 text-lg font-bold">{formatPrice(p.price)}{p.compareAtPrice && <s className="ml-3 text-base font-normal text-muted">{formatPrice(p.compareAtPrice)}</s>}</p>
-            <p className="mt-5 text-[14px] leading-relaxed text-ink/80">{p.description}</p>
+            <p className="mt-5 text-[16px] leading-relaxed text-ink/80">{p.description}</p>
             <div className="mt-8"><ProductPurchase product={p} /></div>
             <div className="mt-10">
               <Accordion items={[

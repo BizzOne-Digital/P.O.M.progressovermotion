@@ -24,6 +24,8 @@ export const SettingsSchema = z.object({
   currency: z.enum(["USD"]),
   lowStockThreshold: z.number().int().min(0).max(100),
   payments: z.object({ stripe: z.boolean(), paypal: z.boolean() }),
+  // Background track (MP3/MP4). Upload to /public/media or use an https URL. Empty = player hidden.
+  music: z.object({ url, title: z.string().max(80) }).default({ url: "", title: "" }),
 });
 
 export const CollectionsSchema = z.array(z.object({ slug: z.string().regex(/^[a-z0-9-]+$/), name: z.string().max(40), subtitle: z.string().max(40), description: z.string().max(300), image: url })).max(12);

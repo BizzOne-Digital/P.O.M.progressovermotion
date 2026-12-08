@@ -27,7 +27,7 @@ export function PageBanner({ eyebrow, title, description, image, crumbs }: { eye
         <Breadcrumbs items={crumbs} />
         {eyebrow && <p className="eyebrow mt-8">{eyebrow}</p>}
         <h1 className="mt-3 font-display text-[clamp(1.8rem,4.5vw,3.5rem)] uppercase leading-[1.02]">{title}</h1>
-        {description && <p className="mt-4 max-w-xl text-[15px] leading-relaxed opacity-85">{description}</p>}
+        {description && <p className="mt-4 max-w-xl text-[17px] leading-relaxed opacity-85">{description}</p>}
       </div>
     </section>
   );

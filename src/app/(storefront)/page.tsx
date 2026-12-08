@@ -18,8 +18,8 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd).replace(/</g, "\\u003c") }} />
       <Hero slides={home.hero} />
-      {home.collectionsEnabled && <CollectionCards collections={collections} />}
       <DropSection drop={home.drop} />
+      {home.collectionsEnabled && <CollectionCards collections={collections} />}
       {home.newArrivals.enabled && <NewArrivals products={arrivals} />}
       {home.about.enabled && <AboutSection image={home.about.image} text={home.about.text} />}
       {home.newsletter.enabled && <Newsletter heading={home.newsletter.heading} />}

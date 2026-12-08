@@ -19,7 +19,7 @@ export default async function SizeGuidePage() {
       <PageBanner eyebrow="Support" title="Size Guide" crumbs={[{ label: "Home", href: "/" }, { label: "Size Guide" }]} />
       <div className="container-x grid gap-12 pb-20 lg:grid-cols-[1fr_300px]">
         <SizeGuideView guides={guides} />
-        <aside className="space-y-4 text-sm leading-relaxed text-ink/80">
+        <aside className="space-y-4 text-[15px] leading-relaxed text-ink/80">
           <Diagram />
           <p><b>Chest:</b> lay the garment flat and measure from armpit to armpit.</p>
           <p><b>Length:</b> from the highest point of the shoulder to the hem.</p>

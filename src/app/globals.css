@@ -5,7 +5,7 @@
   --color-deep: #080808;
   --color-ivory: #F5F1E8;
   --color-warm: #D8D4CC;
-  --color-muted: #77736E;
+  --color-muted: #625E59;
   --color-line-dark: #292929;
   --color-line: #DDD8CF;
   --color-gold: #C5A059;
@@ -17,7 +17,7 @@
 }
 
 html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-body { background: var(--color-ivory); color: var(--color-ink); font-family: var(--font-sans); }
+body { background: var(--color-ivory); color: var(--color-ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; }
 :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
 
 @layer components {
@@ -33,7 +33,7 @@ body { background: var(--color-ivory); color: var(--color-ink); font-family: var
   .link-underline { background: linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s ease; }
   .link-underline:hover, .group:hover .link-underline { background-size: 100% 1px; }
   .container-x { @apply mx-auto w-full max-w-[1440px] px-5 md:px-10; }
-  .field { @apply h-12 w-full border border-line bg-white px-4 text-sm outline-none focus:border-ink; }
+  .field { @apply h-12 w-full border border-line bg-white px-4 text-[15px] outline-none focus:border-ink; }
 }
 
 @media (prefers-reduced-motion: reduce) {

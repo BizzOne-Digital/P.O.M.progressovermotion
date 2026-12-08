@@ -18,17 +18,17 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
               <motion.li key={n.label} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.08 + i * 0.05 }} className="border-b border-line-dark">
                 {children ? (
                   <>
-                    <button className="flex w-full items-center justify-between py-4 font-display text-sm uppercase" aria-expanded={sub === n.label} onClick={() => setSub(sub === n.label ? null : n.label)}>
+                    <button className="flex w-full items-center justify-between py-4 font-display text-[15px] uppercase" aria-expanded={sub === n.label} onClick={() => setSub(sub === n.label ? null : n.label)}>
                       {n.label}{sub === n.label ? <Minus size={16} /> : <Plus size={16} />}
                     </button>
                     {sub === n.label && (
                       <ul className="pb-4 pl-3 space-y-3">
-                        {children.map((c) => <li key={c.label}><Link href={c.href} onClick={onClose} className="text-[13px] uppercase tracking-[0.12em] text-white/75">{c.label}</Link></li>)}
+                        {children.map((c) => <li key={c.label}><Link href={c.href} onClick={onClose} className="text-[15px] uppercase tracking-[0.12em] text-white/75">{c.label}</Link></li>)}
                       </ul>
                     )}
                   </>
                 ) : (
-                  <Link href={n.href} onClick={onClose} className="block py-4 font-display text-sm uppercase">{n.label}</Link>
+                  <Link href={n.href} onClick={onClose} className="block py-4 font-display text-[15px] uppercase">{n.label}</Link>
                 )}
               </motion.li>
             );

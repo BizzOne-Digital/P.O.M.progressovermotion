@@ -3,6 +3,7 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { MusicPlayer } from "@/components/layout/MusicPlayer";
 import { getContent } from "@/services/content";
 
 export default async function StorefrontLayout({ children }: { children: React.ReactNode }) {
@@ -15,6 +16,7 @@ export default async function StorefrontLayout({ children }: { children: React.R
       <main id="main">{children}</main>
       <Footer settings={settings} />
       <CartDrawer />
+      <MusicPlayer url={settings.music.url} title={settings.music.title} />
     </CartProvider>
   );
 }

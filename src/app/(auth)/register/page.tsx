@@ -11,7 +11,7 @@ export default function RegisterPage() {
       <div className="mt-8"><ActionForm action={registerAction} submit="Create Account" cols={2} fields={[
         { name: "firstName", label: "First name", autoComplete: "given-name" }, { name: "lastName", label: "Last name", autoComplete: "family-name", required: false },
         { name: "email", label: "Email", type: "email", autoComplete: "email", full: true }, { name: "password", label: "Password (min 10 characters)", type: "password", autoComplete: "new-password", full: true }]} /></div>
-      <p className="mt-6 text-sm">Already have an account? <Link href="/login" className="underline">Log in</Link></p>
+      <p className="mt-6 text-[15px]">Already have an account? <Link href="/login" className="underline">Log in</Link></p>
     </div>
   );
 }

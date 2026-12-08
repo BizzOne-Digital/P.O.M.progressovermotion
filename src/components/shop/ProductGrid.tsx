@@ -7,7 +7,7 @@ export function ProductGrid({ products, cols = 4 }: { products: Product[]; cols?
     return (
       <div className="py-24 text-center">
         <p className="font-display text-lg uppercase">No products found</p>
-        <p className="mt-2 text-sm text-muted">Try adjusting your filters.</p>
+        <p className="mt-2 text-[15px] text-muted">Try adjusting your filters.</p>
         <Link href="/shop" className="btn-outline mt-6">Clear All Filters</Link>
       </div>
     );

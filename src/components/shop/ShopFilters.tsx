@@ -9,7 +9,7 @@ const COLORS = [["Black", "#111111"], ["Ivory", "#F5F1E8"], ["Burgundy", "#790F1
 /** Plain GET form: filters live in the URL, work without JS, and are shareable. */
 export function ShopFilters({ sq, basePath = "/shop" }: { sq: ShopQuery; basePath?: string }) {
   const radio = (name: keyof ShopQuery, value: string, label: React.ReactNode) => (
-    <label className="flex cursor-pointer items-center gap-2 text-[13px]">
+    <label className="flex cursor-pointer items-center gap-2 text-[15px]">
       <input type="radio" name={name} value={value} defaultChecked={sq[name] === value} className="accent-ink" /> {label}
     </label>
   );
@@ -46,7 +46,7 @@ export function ShopFilters({ sq, basePath = "/shop" }: { sq: ShopQuery; basePat
           <label className="sr-only" htmlFor="max">Maximum price</label><input id="max" name="max" type="number" min={0} placeholder="Max" defaultValue={sq.max} className="field h-10" />
         </div>
       </fieldset>
-      <label className="flex items-center gap-2 text-[13px]"><input type="checkbox" name="inStock" value="1" defaultChecked={sq.inStock === "1"} className="accent-ink" /> In stock only</label>
+      <label className="flex items-center gap-2 text-[15px]"><input type="checkbox" name="inStock" value="1" defaultChecked={sq.inStock === "1"} className="accent-ink" /> In stock only</label>
       <div className="flex gap-2">
         <button className="btn-dark h-11 flex-1 px-4">Apply</button>
         <Link href={basePath} className="btn-outline h-11 px-4">Clear</Link>

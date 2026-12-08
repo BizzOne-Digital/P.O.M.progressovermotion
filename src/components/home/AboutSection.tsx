@@ -12,7 +12,7 @@ export function AboutSection({ image, text }: { image: string; text: string }) {
       </div>
       <Reveal className="flex flex-col justify-center px-5 py-14 md:px-14">
         <h2 id="about-title" className="eyebrow tracking-[0.45em]">About P.O.M.</h2>
-        <p className="mt-5 max-w-xl text-[14px] md:text-[15px] leading-relaxed text-ivory/85">
+        <p className="mt-5 max-w-xl text-[16px] md:text-[17px] leading-relaxed text-ivory/85">
           {text}
         </p>
         <Link href="/about" className="btn-outline-light mt-8 self-start h-11 px-7">Our Story <ArrowRight size={16} /></Link>

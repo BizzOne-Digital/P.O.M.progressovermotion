@@ -10,7 +10,7 @@ export default async function NewDropsPage() {
   const res = await queryProducts({ category: "new-drops" });
   return (
     <>
-      <PageBanner eyebrow="Limited-Edition Drop" title="The First Release" description="Black and red tracksuits and matching oversized T-shirts with signature P.O.M. branding." image={IMAGES.heroDrop} crumbs={[{ label: "Home", href: "/" }, { label: "New Drops" }]} />
+      <PageBanner eyebrow="First Drop — Coming Soon" title="The First Release" description="Black and red tracksuits and matching oversized T-shirts with signature P.O.M. branding. Sign up on the homepage for early access." image={IMAGES.heroDrop} crumbs={[{ label: "Home", href: "/" }, { label: "New Drops" }]} />
       <div className="container-x py-12"><ProductGrid products={res.items} /></div>
     </>
   );

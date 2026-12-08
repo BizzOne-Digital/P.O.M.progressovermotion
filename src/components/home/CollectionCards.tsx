@@ -8,7 +8,7 @@ export function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex items-center justify-center gap-6 md:gap-10">
       <span className="h-px w-10 md:w-16 bg-ink/50" />
-      <h2 className="text-center text-[13px] md:text-[15px] font-bold uppercase tracking-[0.45em]">{children}</h2>
+      <h2 className="text-center text-[15px] md:text-[17px] font-bold uppercase tracking-[0.45em]">{children}</h2>
       <span className="h-px w-10 md:w-16 bg-ink/50" />
     </div>
   );

@@ -40,8 +40,8 @@ export function ProductCard({ product, priority }: { product: Product; priority?
       </div>
       <div className="mt-3 flex items-start justify-between gap-3">
         <div>
-          <Link href={`/product/${product.slug}`} className="link-underline font-grotesk text-[12px] md:text-[13px] font-semibold uppercase tracking-[0.06em]">{product.name}</Link>
-          <p className="mt-1 text-[13px] font-bold">
+          <Link href={`/product/${product.slug}`} className="link-underline font-grotesk text-[12px] md:text-[15px] font-semibold uppercase tracking-[0.06em]">{product.name}</Link>
+          <p className="mt-1 text-[15px] font-bold">
             {formatPrice(product.price)}
             {product.compareAtPrice && <s className="ml-2 font-normal text-muted">{formatPrice(product.compareAtPrice)}</s>}
           </p>

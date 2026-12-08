@@ -20,12 +20,12 @@ export function Footer({ settings }: { settings: ContentData<"settings"> }) {
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
         <div>
           <Logo src={settings.logoUrl || undefined} />
-          <p className="mt-6 max-w-[260px] text-[13px] leading-relaxed text-white/70">A mindset. A lifestyle. A movement for those who refuse to settle.</p>
+          <p className="mt-6 max-w-[260px] text-[15px] leading-relaxed text-white/70">A mindset. A lifestyle. A movement for those who refuse to settle.</p>
         </div>
         {COLS.map((c) => (
           <div key={c.title}>
             <p className="eyebrow mb-5 tracking-[0.2em]">{c.title}</p>
-            <ul className="space-y-3">{c.links.map(([l, h]) => <li key={h}><Link href={h} className="link-underline text-[13px] text-white/70 hover:text-white">{l}</Link></li>)}</ul>
+            <ul className="space-y-3">{c.links.map(([l, h]) => <li key={h}><Link href={h} className="link-underline text-[15px] text-white/70 hover:text-white">{l}</Link></li>)}</ul>
           </div>
         ))}
         <div>
@@ -33,7 +33,7 @@ export function Footer({ settings }: { settings: ContentData<"settings"> }) {
           <div className="flex gap-4">
             {socials.map(({ label, href, Icon }) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`P.O.M. on ${label}`}><Icon /></a>)}
           </div>
-          <a href={`mailto:${settings.email}`} className="link-underline mt-6 inline-block text-[13px] text-white/70">{settings.email}</a>
+          <a href={`mailto:${settings.email}`} className="link-underline mt-6 inline-block text-[15px] text-white/70">{settings.email}</a>
         </div>
       </div>
       <div className="border-t border-line-dark">
