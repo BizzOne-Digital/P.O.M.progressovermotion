@@ -1,24 +1,51 @@
 "use client";
-import { useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronUp, Pause, Play, X } from "lucide-react";
 
-/** Opt-in background track. Never autoplays (browsers block it and it hurts UX); loads only when played. */
-export function MusicPlayer({ url, title }: { url: string; title?: string }) {
+type Links = { spotify: string; appleMusic: string; youtube: string; instagram: string };
+const LABELS: [keyof Links, string][] = [["spotify", "Spotify"], ["appleMusic", "Apple Music"], ["youtube", "YouTube"], ["instagram", "Instagram"]];
+
+/** Opt-in track player. Never autoplays; audio loads only when played. Artist links open in a new tab. */
+export function MusicPlayer({ url, title, artist, links }: { url: string; title?: string; artist?: string; links?: Links }) {
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
-  if (!url) return null;
+  const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => { if (sessionStorage.getItem("pom_music_hidden")) setHidden(true); }, []);
+  if (!url || hidden) return null;
+  const available = LABELS.filter(([k]) => links?.[k]);
+  const label = [title, artist].filter(Boolean).join(" — ");
   const toggle = () => {
     const a = audio.current; if (!a) return;
     if (a.paused) a.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); else { a.pause(); setPlaying(false); }
   };
+  const close = () => { audio.current?.pause(); setPlaying(false); setHidden(true); sessionStorage.setItem("pom_music_hidden", "1"); };
   return (
-    <div className="fixed bottom-4 left-4 z-40">
-      <button onClick={toggle} aria-pressed={playing} aria-label={playing ? "Pause music" : `Play music${title ? `: ${title}` : ""}`}
-        className="flex h-11 items-center gap-3 bg-ink px-4 text-white shadow-lg transition-colors hover:bg-deep">
-        {playing ? <Pause size={15} /> : <Play size={15} />}
-        <span className="max-w-[180px] truncate text-[11px] font-semibold uppercase tracking-[0.18em]">{playing ? "Now playing" : "Play"}{title ? ` — ${title}` : ""}</span>
-      </button>
-      <audio ref={audio} src={url} preload="none" loop onEnded={() => setPlaying(false)} />
+    <div className="fixed bottom-4 left-4 z-40 max-w-[calc(100vw-2rem)] text-white">
+      {open && available.length > 0 && (
+        <div id="music-links" className="mb-2 w-64 bg-ink p-4 shadow-lg">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/60">Listen to {artist || "the artist"}</p>
+          <ul className="mt-3 space-y-2">
+            {available.map(([k, name]) => (
+              <li key={k}><a href={links![k]} target="_blank" rel="noopener noreferrer" className="link-underline text-[14px]">{name} ↗</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div className="flex h-12 items-center bg-ink shadow-lg">
+        <button onClick={toggle} aria-pressed={playing} aria-label={playing ? "Pause music" : `Play ${label || "music"}`} className="flex h-full items-center gap-3 px-4 hover:bg-deep">
+          {playing ? <Pause size={15} /> : <Play size={15} />}
+          <span className="max-w-[170px] truncate text-[11px] font-semibold uppercase tracking-[0.16em]">{playing ? "Now playing" : "Play"}{label ? ` — ${label}` : ""}</span>
+          {playing && <span aria-hidden className="flex h-3 items-end gap-[2px]">{[0, 1, 2].map((i) => <span key={i} className="w-[2px] animate-pulse bg-white" style={{ height: `${6 + i * 3}px`, animationDelay: `${i * 0.15}s` }} />)}</span>}
+        </button>
+        {available.length > 0 && (
+          <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="music-links" aria-label="Artist links" className="grid h-full w-10 place-items-center border-l border-line-dark hover:bg-deep">
+            <ChevronUp size={15} className={open ? "" : "rotate-180"} />
+          </button>
+        )}
+        <button onClick={close} aria-label="Close music player" className="grid h-full w-10 place-items-center border-l border-line-dark hover:bg-deep"><X size={14} /></button>
+      </div>
+      <audio ref={audio} src={url} preload="none" loop />
     </div>
   );
 }

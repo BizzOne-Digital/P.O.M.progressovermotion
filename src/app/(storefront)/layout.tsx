@@ -16,7 +16,7 @@ export default async function StorefrontLayout({ children }: { children: React.R
       <main id="main">{children}</main>
       <Footer settings={settings} />
       <CartDrawer />
-      <MusicPlayer url={settings.music.url} title={settings.music.title} />
+      <MusicPlayer {...settings.music} />
     </CartProvider>
   );
 }

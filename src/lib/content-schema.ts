@@ -25,7 +25,10 @@ export const SettingsSchema = z.object({
   lowStockThreshold: z.number().int().min(0).max(100),
   payments: z.object({ stripe: z.boolean(), paypal: z.boolean() }),
   // Background track (MP3/MP4). Upload to /public/media or use an https URL. Empty = player hidden.
-  music: z.object({ url, title: z.string().max(80) }).default({ url: "", title: "" }),
+  music: z.object({
+    url, title: z.string().max(80), artist: z.string().max(80).default(""),
+    links: z.object({ spotify: url, appleMusic: url, youtube: url, instagram: url }).default({ spotify: "", appleMusic: "", youtube: "", instagram: "" }),
+  }).default({ url: "", title: "", artist: "", links: { spotify: "", appleMusic: "", youtube: "", instagram: "" } }),
 });
 
 export const CollectionsSchema = z.array(z.object({ slug: z.string().regex(/^[a-z0-9-]+$/), name: z.string().max(40), subtitle: z.string().max(40), description: z.string().max(300), image: url })).max(12);

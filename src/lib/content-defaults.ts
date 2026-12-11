@@ -26,7 +26,15 @@ export const CONTENT_DEFAULTS: { [K in ContentKey]: ContentData<K> } = {
     social: { instagram: "", tiktok: "" },
     seoDescription: "Premium streetwear and lifestyle apparel built on ambition, discipline, and continuous growth. More than clothing. It's a mindset.",
     currency: "USD", lowStockThreshold: 3, payments: { stripe: true, paypal: true },
-    music: { url: "", title: "" },
+    music: {
+      url: "/media/2iz-whole-lotta.m4a", title: "Whole Lotta", artist: "2iz",
+      links: {
+        spotify: "https://open.spotify.com/artist/1vZZxm65TvI0lySZF4rbQD",
+        appleMusic: "https://music.apple.com/us/artist/2iz/1836538743",
+        youtube: "https://www.youtube.com/@official2iz",
+        instagram: "https://www.instagram.com/official2iz",
+      },
+    },
   },
   collections: SEED_COLLECTIONS,
   faq: [
