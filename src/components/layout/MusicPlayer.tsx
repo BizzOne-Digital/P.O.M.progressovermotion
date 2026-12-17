@@ -5,21 +5,35 @@ import { ChevronUp, Pause, Play, X } from "lucide-react";
 type Links = { spotify: string; appleMusic: string; youtube: string; instagram: string };
 const LABELS: [keyof Links, string][] = [["spotify", "Spotify"], ["appleMusic", "Apple Music"], ["youtube", "YouTube"], ["instagram", "Instagram"]];
 
-/** Opt-in track player. Never autoplays; audio loads only when played. Artist links open in a new tab. */
+/** Track player. Starts automatically (or on the first click/tap/key if the browser blocks autoplay with sound).
+ *  If the visitor pauses or closes it, that choice is remembered and it will not auto-start again. */
 export function MusicPlayer({ url, title, artist, links }: { url: string; title?: string; artist?: string; links?: Links }) {
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   useEffect(() => { if (sessionStorage.getItem("pom_music_hidden")) setHidden(true); }, []);
+  useEffect(() => {
+    const a = audio.current;
+    if (!a || localStorage.getItem("pom_music_off")) return;
+    const events = ["pointerdown", "keydown", "touchstart"] as const;
+    const start = () => {
+      events.forEach((e) => window.removeEventListener(e, start));
+      if (localStorage.getItem("pom_music_off") || !a.paused) return;
+      a.play().then(() => setPlaying(true)).catch(() => {});
+    };
+    a.play().then(() => setPlaying(true)).catch(() => events.forEach((e) => window.addEventListener(e, start, { once: true })));
+    return () => events.forEach((e) => window.removeEventListener(e, start));
+  }, [hidden]);
   if (!url || hidden) return null;
   const available = LABELS.filter(([k]) => links?.[k]);
   const label = [title, artist].filter(Boolean).join(" — ");
   const toggle = () => {
     const a = audio.current; if (!a) return;
-    if (a.paused) a.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); else { a.pause(); setPlaying(false); }
+    if (a.paused) { localStorage.removeItem("pom_music_off"); a.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); }
+    else { a.pause(); setPlaying(false); localStorage.setItem("pom_music_off", "1"); }
   };
-  const close = () => { audio.current?.pause(); setPlaying(false); setHidden(true); sessionStorage.setItem("pom_music_hidden", "1"); };
+  const close = () => { audio.current?.pause(); setPlaying(false); setHidden(true); sessionStorage.setItem("pom_music_hidden", "1"); localStorage.setItem("pom_music_off", "1"); };
   return (
     <div className="fixed bottom-4 left-4 z-40 max-w-[calc(100vw-2rem)] text-white">
       {open && available.length > 0 && (
@@ -45,7 +59,7 @@ export function MusicPlayer({ url, title, artist, links }: { url: string; title?
         )}
         <button onClick={close} aria-label="Close music player" className="grid h-full w-10 place-items-center border-l border-line-dark hover:bg-deep"><X size={14} /></button>
       </div>
-      <audio ref={audio} src={url} preload="none" loop />
+      <audio ref={audio} src={url} preload="auto" loop />
     </div>
   );
 }
